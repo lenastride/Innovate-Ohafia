@@ -13,9 +13,9 @@ const secureEqual = (provided: string, expected: string) => {
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig()
-  const { supabaseUrl, supabaseKey, keepaliveToken, communityMembersTable } = config
+  const { supabaseUrl, supabaseServiceRoleKey, keepaliveToken, volunteersTable } = config
 
-  if (!keepaliveToken || !supabaseUrl || !supabaseKey) {
+  if (!keepaliveToken || !supabaseUrl || !supabaseServiceRoleKey) {
     throw createError({ statusCode: 503, statusMessage: 'Keep-alive is not configured.' })
   }
 
@@ -26,7 +26,7 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 401, statusMessage: 'Unauthorized.' })
   }
 
-  const possibleTables = Array.from(new Set([communityMembersTable, 'community_members', 'members']))
+  const possibleTables = Array.from(new Set([volunteersTable, 'volunteers', 'members']))
   let lastStatus = 0
   let lastErrorBody = ''
 
@@ -38,8 +38,8 @@ export default defineEventHandler(async (event) => {
     try {
       const response = await fetch(membersUrl, {
         headers: {
-          apikey: supabaseKey,
-          Authorization: `Bearer ${supabaseKey}`,
+          apikey: supabaseServiceRoleKey,
+          Authorization: `Bearer ${supabaseServiceRoleKey}`,
         },
       })
 
@@ -50,7 +50,9 @@ export default defineEventHandler(async (event) => {
 
       lastStatus = response.status
       lastErrorBody = await response.text()
-      if (lastStatus !== 404) {
+      const missingTable = lastStatus === 404
+      const missingColumn = lastStatus === 400 && lastErrorBody.includes('PGRST204')
+      if (!missingTable && !missingColumn) {
         break
       }
     } catch (error) {

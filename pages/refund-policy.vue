@@ -39,7 +39,7 @@ To request a refund within the 24-hour window, contact us with:
 - The date and amount of the donation.
 - The reason for your request.
 
-Send your request to hi@innovateohafia.com or call +234 706 514 9973. Please make sure your request is received within 24 hours of the donation being made.
+Send your request to info@innovateohafia.com or call +234 706 514 9973. Please make sure your request is received within 24 hours of the donation being made.
 
 ## 4. How Refunds Are Processed
 
@@ -57,7 +57,7 @@ Refunds for event tickets, where applicable, are handled according to the terms 
 
 If you have any questions about this Refund Policy or need to request a refund, please contact us:
 
-- Email: hi@innovateohafia.com
+- Email: info@innovateohafia.com
 - Phone: +234 706 514 9973
 - Address: Ohafia, Abia State, Nigeria
 `

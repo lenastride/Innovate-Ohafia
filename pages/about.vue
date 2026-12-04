@@ -47,7 +47,7 @@ useHead({
   <Partners />
   <!-- <Speakers /> -->
   <!-- <Testimonials /> -->
-  <JoinCommunity />
+  <VolunteerSignup />
 </template>
 
 <style scoped>

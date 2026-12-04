@@ -52,14 +52,14 @@ export default defineEventHandler(async (event) => {
   const senderEmail = payload.from?.address?.trim().toLowerCase()
   const senderName = payload.from?.name?.trim() || 'Website Visitor'
   const toAddresses = normalizeAddresses(payload.to)
-  const inboundAddress = 'hi@innovateohafia.com'
+  const inboundAddress = 'info@innovateohafia.com'
 
   if (!senderEmail) {
     throw createError({ statusCode: 400, statusMessage: 'Sender email address is missing.' })
   }
 
   if (!toAddresses.includes(inboundAddress)) {
-    return { received: true, skipped: true, reason: 'Not sent to hi@innovateohafia.com' }
+    return { received: true, skipped: true, reason: 'Not sent to info@innovateohafia.com' }
   }
 
   const subject = payload.subject?.trim() || 'New inbound message'
@@ -87,7 +87,7 @@ export default defineEventHandler(async (event) => {
       ` : ''}
       <hr style="border: none; border-top: 1px solid #e5e7eb; margin: 20px 0;" />
       <p style="color: #9ca3af; font-size: 12px; text-align: center; margin: 0;">
-        This message was forwarded automatically from hi@innovateohafia.com.
+        This message was forwarded automatically from info@innovateohafia.com.
       </p>
     </div>
   `

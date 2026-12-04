@@ -10,6 +10,10 @@ type EventDetail = {
   time: string
   location: string
   organizer: string
+  eventType?: string
+  registrationEnabled?: boolean
+  registrationCapacity?: number | null
+  registrationDeadline?: string | null
 }
 
 const fallbackEvents: EventDetail[] = [
@@ -110,7 +114,13 @@ useSeoMeta({
 
 <template>
   <div v-if="event">
-    <section class="px-[1em] py-[5em] mt-5 bg-[url(/hero-background.png)] flex flex-col justify-center items-center text-white gap-4">
+    <section class="px-2 py-[5em] mt-5 bg-[url(/hero-background.png)] flex flex-col justify-center items-center text-white gap-4">
+      <span
+        v-if="event.eventType"
+        class="rounded-full bg-[#D90000] px-4 py-1 text-xs font-bold uppercase tracking-widest text-white"
+      >
+        {{ event.eventType }}
+      </span>
       <h1 class="text-3xl md:text-5xl text-center font-bold max-w-4xl">
         {{ event.title }}
       </h1>
@@ -120,7 +130,7 @@ useSeoMeta({
     </section>
     
     <section class="bg-white w-full py-14 flex flex-col items-center">
-      <div class="w-full max-w-[70em] px-4 md:px-8">
+      <div class="w-full max-w-[70em] px-2 sm:px-4">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <!-- Event Media -->
           <div class="w-full">
@@ -209,7 +219,15 @@ useSeoMeta({
       </div>
     </section>
     
-    <JoinCommunity />
+    <EventRegistration
+      v-if="event.registrationEnabled"
+      :event-id="String(event.id)"
+      :event-title="event.title"
+      :deadline="event.registrationDeadline"
+      :capacity="event.registrationCapacity"
+    />
+
+    <VolunteerSignup />
   </div>
   <div v-else class="min-h-[60vh] flex flex-col items-center justify-center gap-4">
     <h1 class="text-2xl font-bold text-[#D90000]">Event Not Found</h1>

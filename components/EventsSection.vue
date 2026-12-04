@@ -7,6 +7,7 @@ type EventCardData = {
   imageAlt: string
   date: string
   location: string
+  eventType?: string
 }
 
 const fallbackEvents: EventCardData[] = [
@@ -77,6 +78,7 @@ const events = computed(() => {
             :image-alt="event.imageAlt"
             :date="event.date"
             :location="event.location"
+            :category="event.eventType"
           />
         </NuxtLink>
       </div>

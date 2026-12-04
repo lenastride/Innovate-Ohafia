@@ -168,6 +168,7 @@ export async function sendDonationThankYouEmail(donation: VerifiedDonation) {
 
   const donorName = donation.customer?.name?.trim() || 'Supporter';
   const amount = formatDonationAmount(donation.amount, donation.currency);
+  const logoUrl = `${String(config.public.siteUrl).replace(/\/+$/, '')}/favicon.png`;
   const response = await fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: {
@@ -183,18 +184,19 @@ export async function sendDonationThankYouEmail(donation: VerifiedDonation) {
       html: `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#1f2937;">
-    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7fb;padding:24px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7fb;padding:12px;">
       <tr>
         <td align="center">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px rgba(15,23,42,0.08);">
             <tr>
-              <td style="background:#004873;padding:32px;text-align:center;color:#ffffff;">
+              <td style="background:#004873;padding:24px 20px;text-align:center;color:#ffffff;">
+                <img src="${logoUrl}" width="56" height="56" alt="Innovate Ohafia" style="display:block;width:56px;height:56px;margin:0 auto 16px;border-radius:14px;">
                 <p style="margin:0;font-size:14px;letter-spacing:0.16em;text-transform:uppercase;color:#ff8383;">Donation confirmed</p>
                 <h1 style="margin:16px 0 0;font-size:32px;line-height:1.1;font-weight:700;">Thank you for your support</h1>
               </td>
             </tr>
             <tr>
-              <td style="padding:32px 32px 16px;">
+              <td style="padding:24px 22px 16px;">
                 <p style="margin:0 0 18px;font-size:16px;line-height:1.75;">Hello ${escapeHtml(donorName)},</p>
                 <p style="margin:0 0 18px;font-size:16px;line-height:1.75;">We received your donation of <strong>${escapeHtml(amount)}</strong>. Your gift is helping young people in Ohafia access practical technology education, creative spaces, and a brighter future.</p>
                 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 0;background:#f8fafc;border-radius:16px;padding:20px;">
@@ -210,7 +212,7 @@ export async function sendDonationThankYouEmail(donation: VerifiedDonation) {
               </td>
             </tr>
             <tr>
-              <td style="background:#f8fafc;padding:24px 32px 32px;color:#475569;font-size:14px;line-height:1.75;">
+              <td style="background:#f8fafc;padding:20px 22px 24px;color:#475569;font-size:14px;line-height:1.75;">
                 <p style="margin:0 0 12px;">If you have any questions about your donation, reply to this email and we’ll be happy to help.</p>
                 <p style="margin:0;">With gratitude,<br><strong>Innovate Ohafia</strong></p>
               </td>

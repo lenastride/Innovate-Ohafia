@@ -27,6 +27,10 @@ defineProps({
   location: {
     type: String,
     default: ''
+  },
+  category: {
+    type: String,
+    default: ''
   }
 })
 </script>
@@ -48,6 +52,12 @@ defineProps({
         variant="icon"
         :label="`Share ${title}`"
       />
+      <span
+        v-if="category"
+        class="absolute left-3 top-3 rounded-full bg-[#D90000] px-3 py-1 text-xs font-bold uppercase tracking-wide text-white"
+      >
+        {{ category }}
+      </span>
       <h3 
         id="card-title"
         class="absolute -bottom-[0.1em] -left-2 px-5 bg-white items-baseline py-1 text-xl font-bold mb-3 text-[#D90000] z-10"

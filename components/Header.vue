@@ -44,7 +44,7 @@ onUnmounted(() => {
       <!-- Logo -->
       <NuxtLink to="/" class="header__logo" aria-label="Go to home page">
         <slot name="logo">
-          <span class="py-2 block">
+          <span class="py-1 block">
             <HeaderLogo />
           </span>
         </slot>
@@ -184,7 +184,7 @@ onUnmounted(() => {
 <style scoped>
 /* Base Header Styles */
 .header {
-  @apply bg-white px-3 py-4 2xl:px-32 md:px-[3em] md:py-4 flex items-center justify-center sticky top-0 z-50 shadow-sm;
+  @apply bg-white px-3 py-2 2xl:px-32 md:px-[3em] md:py-3 flex items-center justify-center sticky top-0 z-50 shadow-sm;
 }
 
 .header__container {

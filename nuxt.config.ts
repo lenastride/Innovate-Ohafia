@@ -13,19 +13,23 @@ export default defineNuxtConfig({
     flutterwaveWebhookHash: process.env.NUXT_FLUTTERWAVE_WEBHOOK_HASH || '',
     // These stay server-only and support both the newer NUXT_* names and the
     // older unprefixed Supabase names for compatibility.
-    supabaseUrl: process.env.NUXT_SUPABASE_URL || process.env.SUPABASE_URL || '',
-    supabaseKey: process.env.NUXT_SUPABASE_SERVICE_ROLE_KEY || process.env.NUXT_SUPABASE_KEY || process.env.SUPABASE_KEY || '',
+    supabaseUrl: process.env.SUPABASE_URL || process.env.NUXT_SUPABASE_URL || '',
+    // Named to match NUXT_SUPABASE_SERVICE_ROLE_KEY so Nuxt's automatic env
+    // override does not replace it with the publishable NUXT_SUPABASE_KEY.
+    supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.NUXT_SUPABASE_SERVICE_ROLE_KEY || process.env.NUXT_SUPABASE_KEY || process.env.SUPABASE_KEY || '',
+    volunteersTable: process.env.NUXT_VOLUNTEERS_TABLE || 'volunteers',
+    eventRegistrationsTable: process.env.NUXT_EVENT_REGISTRATIONS_TABLE || 'event_registrations',
     communityMembersTable: process.env.NUXT_COMMUNITY_MEMBERS_TABLE || 'members',
     keepaliveToken: process.env.NUXT_KEEPALIVE_TOKEN || '',
     resendApiKey: process.env.NUXT_RESEND_API_KEY || '',
     resendWebhookSecret: process.env.NUXT_RESEND_WEBHOOK_SECRET || process.env.RESEND_WEBHOOK_SECRET || '',
-    resendForwardFromAddress: process.env.NUXT_RESEND_FORWARD_FROM_ADDRESS || 'hi@innovateohafia.com',
+    resendForwardFromAddress: process.env.NUXT_RESEND_FORWARD_FROM_ADDRESS || 'info@innovateohafia.com',
     resendForwardTo: process.env.NUXT_RESEND_FORWARD_TO || 'innovateohafia@gmail.com',
     donationThankYouFrom: process.env.NUXT_DONATION_THANK_YOU_FROM || '',
     communityWelcomeFrom: process.env.NUXT_COMMUNITY_WELCOME_FROM || '',
     communityWhatsappGroupUrl: process.env.NUXT_COMMUNITY_WHATSAPP_GROUP_URL || '',
     contactRecipientEmail: process.env.NUXT_CONTACT_RECIPIENT_EMAIL || 'innovateohafia@gmail.com',
-    contactFromEmail: process.env.NUXT_CONTACT_FROM_EMAIL || 'Innovate Ohafia <hi@innovateohafia.com>',
+    contactFromEmail: process.env.NUXT_CONTACT_FROM_EMAIL || 'Innovate Ohafia <info@innovateohafia.com>',
     public: {
       siteUrl: process.env.NUXT_PUBLIC_SITE_URL || 'https://innovateohafia.com',
       flutterwavePublicKey: process.env.NUXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY || ''
@@ -68,7 +72,7 @@ export default defineNuxtConfig({
         { name: 'twitter:creator', content: '@innovateohafia' }
       ],
       link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.png' },
+        { rel: 'icon', type: 'image/png', href: '/favicon.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'icon', type: 'image/png', sizes: '16x16', href: '/favicon-16x16.png' },

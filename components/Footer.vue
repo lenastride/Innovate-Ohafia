@@ -2,7 +2,7 @@
 const { menuItems } = useNavigation();
 
 const phoneNumber = "+2347065149973";
-const emailAddress = "hi@innovateohafia.com";
+const emailAddress = "info@innovateohafia.com";
 const ccEmail = "innovateohafia@gmail.com";
 </script>
 
@@ -53,7 +53,7 @@ const ccEmail = "innovateohafia@gmail.com";
               :href="`mailto:${emailAddress}?cc=${ccEmail}`" target="blank"
               class="hover:underline transition-all duration-200 hover:text-blue-200 cursor-pointer block w-full text-left"
             >
-              support@innovateohafia.com
+              info@innovateohafia.com
             </a>
           </div>
         </div>
@@ -140,7 +140,7 @@ const ccEmail = "innovateohafia@gmail.com";
     <div
       class="w-full flex flex-col gap-4 py-8 pt-5 text-sm border-t-2 border-gray-400 md:max-w-[100em] md:flex-row md:items-center md:justify-between text-white"
     >
-      <span>© 2024 Innovate Ohafia</span>
+      <span>© 2026 Innovate Ohafia</span>
       <nav class="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Legal links">
         <NuxtLink to="/privacy-policy" class="hover:text-blue-200 hover:underline transition-colors duration-200">Privacy Policy</NuxtLink>
         <NuxtLink to="/terms-of-service" class="hover:text-blue-200 hover:underline transition-colors duration-200">Terms of Service</NuxtLink>

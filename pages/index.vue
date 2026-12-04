@@ -27,6 +27,6 @@ useHead({
         <WhyAttend />
         <WhatToExpect />
         <!-- <Testimonials /> -->
-        <JoinCommunity />
+        <VolunteerSignup />
     </div>
 </template>

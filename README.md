@@ -92,24 +92,36 @@ The callback page explicitly handles successful, pending, failed, and cancelled 
 
 `NUXT_PUBLIC_FLUTTERWAVE_PUBLIC_KEY` is retained for a future Flutterwave inline checkout option. This hosted-checkout implementation does not expose or need the secret or encryption key in the browser.
 
-## Community registrations
+## Volunteer sign-ups
 
-The "Join the community" button opens a modal that collects first name, last name, email address, and phone number. The server endpoint at `/api/community/join` upserts the member into Supabase, then sends a welcome email through Resend with the configured WhatsApp group link.
+Every indigene of Ohafia is already a member of the initiative, so the website now invites people to **volunteer** instead of "joining". The volunteer button opens a modal that collects first name, last name, email address, phone number, and optional interest and availability. The server endpoint at `/api/volunteers/join` upserts the volunteer into Supabase, then sends a thank-you email through Resend with the configured WhatsApp group link.
 
-Before enabling it, create a `community_members` table with these columns and a unique constraint on `email`:
+The `volunteers` table is created by the `innovate-ohafia-admin` migration `20261204000000_volunteers_and_event_registrations.sql`. It has these columns:
 
 ```sql
-create table public.community_members (
+create table public.volunteers (
   id uuid primary key default gen_random_uuid(),
-  first_name text not null,
-  last_name text not null,
+  full_name text not null,
   email text not null unique,
-  phone_number text not null,
-  created_at timestamptz not null default now()
+  phone text,
+  interest text,
+  availability text,
+  message text,
+  status text not null default 'new',
+  source text not null default 'website',
+  notes text,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );
 ```
 
-Then set the `NUXT_SUPABASE_URL`, `NUXT_SUPABASE_KEY`, `NUXT_RESEND_API_KEY`, `NUXT_COMMUNITY_WELCOME_FROM`, and `NUXT_COMMUNITY_WHATSAPP_GROUP_URL` values from `.env.example` in your deployment environment. They stay server-side; never prefix them with `NUXT_PUBLIC_`. `SUPABASE_URL` and `SUPABASE_KEY` are also accepted for an existing environment-variable setup.
+Set the `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `NUXT_RESEND_API_KEY`, `NUXT_COMMUNITY_WELCOME_FROM`, and `NUXT_COMMUNITY_WHATSAPP_GROUP_URL` values from `.env.example` in your deployment environment. They stay server-side; never expose them to the browser. `NUXT_SUPABASE_URL` and `NUXT_SUPABASE_KEY` are still accepted for compatibility, but both projects should point at the **same** Supabase project as `innovate-ohafia-admin`.
+
+## Event registrations
+
+Events are managed from the `innovate-ohafia-admin` dashboard. Each event can be a cohort, meetup, conference or other event, and registrations can be switched on with an optional capacity and deadline. When registrations are open, the public event page shows a form that posts to `/api/events/:id/register`; attendees are stored in `event_registrations` and appear in the admin dashboard under **Registrations**.
+
+The same migration creates the `event_registrations` table and adds `event_type`, `registration_enabled`, `registration_capacity`, and `registration_deadline` to the `events` table.
 
 ## Keeping Supabase awake
 

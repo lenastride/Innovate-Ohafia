@@ -1,7 +1,7 @@
 <script setup lang="ts">
 useSeoMeta({
   title: 'Terms of Service - Innovate Ohafia',
-  description: 'Read the terms and conditions that govern your use of the Innovate Ohafia website, community registrations, event tickets, and donations.',
+  description: 'Read the terms and conditions that govern your use of the Innovate Ohafia website, volunteer sign-ups, event registrations and tickets, and donations.',
   ogTitle: 'Terms of Service - Innovate Ohafia',
   ogDescription: 'The terms and conditions that govern your use of the Innovate Ohafia website and services.',
   ogImage: 'https://innovateohafia.com/og-image.png',
@@ -24,7 +24,7 @@ By accessing or using https://innovateohafia.com (the "Site") and the services o
 
 ## 2. About Us
 
-The Site is operated by Innovate Ohafia, a youth-focused technology initiative based in Ohafia, Abia State, Nigeria, designed by Lenastride ("we", "us", "our"). We use the Site to share information about our programmes and events, accept community registrations, and receive donations.
+The Site is operated by Innovate Ohafia, a youth-focused technology initiative based in Ohafia, Abia State, Nigeria, designed by Lenastride ("we", "us", "our"). We use the Site to share information about our programmes and events, accept volunteer sign-ups and event registrations, and receive donations.
 
 ## 3. Use of the Site
 
@@ -50,9 +50,9 @@ Donations made through the Site are processed by Flutterwave. All donations are 
 
 Registration for events and purchase of tickets may be subject to additional terms, including age restrictions and capacity limits. Please provide accurate registration information and keep your ticket or reference number safe. Entry to events may require valid identification. We may reschedule, modify, or cancel an event where necessary and will make reasonable efforts to notify registered participants.
 
-## 7. Community Registration
+## 7. Volunteering
 
-When you join our community, you agree to receive communications such as welcome messages and updates about our programmes and events. You can unsubscribe from non-essential messages at any time using the contact details below.
+Every indigene of Ohafia is already a member of the initiative. When you sign up to volunteer, you agree to receive communications such as welcome messages and updates about cohorts, meetups, conferences and other programmes. You can unsubscribe from non-essential messages at any time using the contact details below.
 
 ## 8. Third-Party Services and Links
 
@@ -82,12 +82,12 @@ We may update these Terms from time to time. The updated version will be posted 
 
 If you have any questions about these Terms, please contact us:
 
-- Email: hi@innovateohafia.com
+- Email: info@innovateohafia.com
 - Phone: +234 706 514 9973
 - Address: Ohafia, Abia State, Nigeria
 `
 
-const description = 'The terms and conditions that govern your use of the Innovate Ohafia website, community, events, and donation services.'
+const description = 'The terms and conditions that govern your use of the Innovate Ohafia website, volunteering, events, and donation services.'
 </script>
 
 <template>

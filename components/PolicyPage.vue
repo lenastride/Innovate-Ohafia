@@ -24,7 +24,7 @@ defineProps<{
         <div class="policy-body__footer">
           <p>
             Questions about this policy?
-            <a href="mailto:hi@innovateohafia.com">Get in touch with us</a>.
+            <a href="mailto:info@innovateohafia.com">Get in touch with us</a>.
           </p>
         </div>
       </div>
