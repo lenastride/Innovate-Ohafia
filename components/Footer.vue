@@ -44,6 +44,12 @@ const ccEmail = "innovateohafia@gmail.com";
           <div class="text-sm leading-8">
             <h1 class="font-bold text-x1 text-white pb-3">Contact Us</h1>
             <a 
+              :href="#"
+              class="hover:underline transition-all duration-200 hover:text-blue-200 cursor-pointer block w-full text-left"
+            >
+              Akanu Ohafia, Ohafia, Akanu 442115, Abia
+            </a>
+            <a 
               :href="`tel:${phoneNumber}`"
               class="hover:underline transition-all duration-200 hover:text-blue-200 cursor-pointer block w-full text-left"
             >
